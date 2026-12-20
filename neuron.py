@@ -28,6 +28,21 @@ class neuron():
     def stats(self):
         print(f"Stats: w1 = {self.weight1}, w2 = {self.weight2}, bias = {self.bias}")
 
+    def accuracy(self,train_data):
+        total_number = 0
+        true_number = 0
+        for inputs,expected in train_data:
+            result = self.predict(input1=inputs[0],input2=inputs[1])
+            if result == expected:
+                total_number += 1
+                true_number += 1
+            else:
+                total_number+=1
+        accuracy_calc = true_number/total_number*100
+        return accuracy_calc
+    
+
+max_epoch = 300
 lr = 0.1
 train_data = [
     ((0,0),0),
@@ -37,9 +52,15 @@ train_data = [
 ]
 
 
-neuron1 = neuron(0,0,0)
+neuron1 = neuron(0,1,0)
 
-neuron1.stats()
-neuron1.train(train_data=train_data,lr=lr)
-print("-----")
-neuron1.stats()
+
+
+for i in range(max_epoch):
+
+    neuron1.train(train_data=train_data,lr=lr)
+    acc = neuron1.accuracy(train_data=train_data)
+
+    print(f"Epoch = {i+1}, Accuracy = {acc}")
+    if acc == 100:
+        break
