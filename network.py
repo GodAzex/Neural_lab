@@ -20,17 +20,53 @@ class network:
 
             output3 = self.neuron3.predict([output1,output2])
             error = expected - output3
+            error1 = error*self.neuron3.weights[0]
+            error2 = error*self.neuron3.weights[1]
+            delta1 = error1 * (output1 * (1-output1))
+            delta2 = error2 * (output2*(1-output2))
             outputs = [output1,output2]
             if not error == 0:
                 for i in range(len(self.neuron3.weights)):
                     self.neuron3.weights[i] = self.neuron3.weights[i]+lr*error*outputs[i]
                 self.neuron3.bias = self.neuron3.bias+lr*error
-            print(error)
+                for i in range(len(self.neuron1.weights)):
+                    self.neuron1.weights[i] = self.neuron1.weights[i]+lr*delta1*inputs[i]
+                self.neuron1.bias = self.neuron1.bias+lr*delta1
+                for i in range(len(self.neuron2.weights)):
+                    self.neuron2.weights[i] = self.neuron2.weights[i]+lr*delta2*inputs[i]
+                self.neuron2.bias = self.neuron2.bias+lr*delta2
+
+    def accuracy(self,train_data):
+        total_numbers = 0
+        true_number = 0
+        for inputs,expected in train_data:
+            output3 = self.predict(inputs)
+
+            if output3 <= 0.5:
+                output3 = 0
+            else:
+                output3 = 1
+            if output3 == expected:
+                total_numbers +=1
+                true_number+=1
+            else:
+                total_numbers+=1
+        acc = true_number/total_numbers*100
+        return acc
+            
 
 network0 = network()
 
-network0.train(train_data_XOR,0.1)
-print("---")
-network0.train(train_data_XOR,0.1)
-print("---")
-network0.train(train_data_XOR,0.1)
+for i in range(10000):
+    network0.train(train_data=train_data_XOR,lr=0.1)
+    acc = network0.accuracy(train_data=train_data_XOR)
+    print(acc)
+    if acc == 100:
+        print(f"Epoch = {i+1} Acc = {acc}")
+        break
+print("done traning")
+
+print(network0.predict([0,0]))
+print(network0.predict([0,1]))
+print(network0.predict([1,0]))
+print(network0.predict([1,1]))
