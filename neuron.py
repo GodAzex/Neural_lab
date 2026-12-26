@@ -11,6 +11,9 @@ class neuron():
 
 
     def predict(self,inputs):
+
+        if len(inputs) != len(self.weights):
+            raise ValueError("Input and Weight count are not same")
         
         z = 0
         for i in range(len(inputs)):
