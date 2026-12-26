@@ -9,6 +9,9 @@ class network:
         self.neuron3 = neuron(2)
 
     def predict(self,inputs):
+
+        if len(inputs) != len(self.weights):
+            raise ValueError("Input and weight counts are not same!")
         output1 = self.neuron1.predict(inputs)
         output2 = self.neuron2.predict(inputs)
 
