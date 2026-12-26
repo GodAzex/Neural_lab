@@ -1,10 +1,13 @@
 import math
-
+import random
 class neuron():
 
-    def __init__(self,weight_data,bias):
-        self.weights = weight_data.copy()
-        self.bias = bias
+    def __init__(self,weight_number):
+        weight_list = []
+        for i in range(weight_number):
+            weight_list.append(random.uniform(-1,1))
+        self.weights = weight_list
+        self.bias = random.uniform(-1,1)
 
 
     def predict(self,inputs):

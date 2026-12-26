@@ -1,10 +1,12 @@
 from neuron import neuron,train_data_XOR
 
+
 class network:
-    def __init__(self):
-        self.neuron1 = neuron([0.2,0.5],-1)
-        self.neuron2 = neuron([1,0.1],1)
-        self.neuron3 = neuron([0.2,0.8],-0.5)
+    def __init__(self,weight_number):
+        
+        self.neuron1 = neuron(weight_number)
+        self.neuron2 = neuron(weight_number)
+        self.neuron3 = neuron(2)
 
     def predict(self,inputs):
         output1 = self.neuron1.predict(inputs)
@@ -53,17 +55,28 @@ class network:
                 total_numbers+=1
         acc = true_number/total_numbers*100
         return acc
-            
 
-network0 = network()
+    def error_calculator(self,train_data):
+        total_error = 0
+        total_number = 0
+        for inputs,expected in train_data:
+            result = self.predict(inputs=inputs)
+            error = abs(expected - result)
+            total_error += error
+            total_number+=1
+        total_error_calculated = total_error/total_number
+        return total_error_calculated    
+
+network0 = network(2)
 
 for i in range(10000):
     network0.train(train_data=train_data_XOR,lr=0.1)
     acc = network0.accuracy(train_data=train_data_XOR)
-    print(acc)
-    if acc == 100:
-        print(f"Epoch = {i+1} Acc = {acc}")
+    error = network0.error_calculator(train_data=train_data_XOR)
+    print(f"Epoch = {i+1} Acc = {acc} Error = {error}")
+    if acc == 100 and error < 0.05:
         break
+
 print("done traning")
 
 print(network0.predict([0,0]))
