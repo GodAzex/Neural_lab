@@ -1,21 +1,24 @@
 from neuron import neuron,train_data_XOR
-
+from layer import layer
 
 class network:
-    def __init__(self,weight_number,hidden_layer_neuron_number):
-        
-        self.neuron3 = neuron(hidden_layer_neuron_number)
-        self.hidden_neurons = []
-        for i in range(hidden_layer_neuron_number):
-            self.hidden_neurons.append(neuron(weight_number))
+    def __init__(self,layers):
+        self.layers = layers
+
+        for i in range(len(self.layers)-1):
+            if len(self.layers[i].neurons) != self.layers[i+1].weight_count:
+                raise ValueError("Layer values are not correct")
+            
+
             
     def predict(self,inputs):
-        hidden_neuron_inputs = []
-        for i in range(len(self.hidden_neurons)):
-            hidden_neuron_inputs.append(self.hidden_neurons[i].predict(inputs))
+        layer_input = inputs
+
+        for layer in self.layers:
+            layer_input = layer.predict(layer_input)
+        return layer_input
         
-        output = self.neuron3.predict(hidden_neuron_inputs)
-        return output
+
 
     def train(self,train_data,lr):
         for inputs,expected in train_data:
@@ -79,22 +82,10 @@ class network:
         total_error_calculated = total_error/total_number
         return total_error_calculated    
 
-input1 = int(input("How much hidden layer neuron: "))
-input2 = int(input("How much weight: "))
-               
-network0 = network(weight_number=input2,hidden_layer_neuron_number=input1)
+network0 = network([
+    layer(4,2),
+    layer(6,4),
+    
+])
 
-for i in range(50000):
-    network0.train(train_data=train_data_XOR,lr=0.1)
-    acc = network0.accuracy(train_data=train_data_XOR)
-    error = network0.error_calculator(train_data=train_data_XOR)
-    print(f"Epoch = {i+1} Acc = {acc} Error = {error}")
-    if acc == 100 and error < 0.05:
-        break
-
-print("done traning")
-
-print(network0.predict([0,0]))
-print(network0.predict([0,1]))
 print(network0.predict([1,0]))
-print(network0.predict([1,1]))
