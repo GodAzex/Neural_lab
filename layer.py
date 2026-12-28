@@ -14,7 +14,16 @@ class layer:
             raise ValueError("Input and Weights are not same count!")
 
         layer_outputs = []
-        for neuron in self.neurons:
-            layer_outputs.append(neuron.predict(inputs))
+        for n in self.neurons:
+            layer_outputs.append(n.predict(inputs))
         return layer_outputs
+
+    def update(self,inputs,deltas,lr):
+        for i in range(len(self.neurons)):
+            for w in self.neurons[i].weights:
+                self.neurons[i].weights[w]+=lr*deltas[i]*inputs[w]
+            self.neurons[i].bias+= lr*deltas[i]      
+
+    
+        
 

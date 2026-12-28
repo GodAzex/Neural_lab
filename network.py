@@ -4,50 +4,31 @@ from layer import layer
 class network:
     def __init__(self,layers):
         self.layers = layers
-
+        
+        
         for i in range(len(self.layers)-1):
             if len(self.layers[i].neurons) != self.layers[i+1].weight_count:
                 raise ValueError("Layer values are not correct")
             
 
             
-    def predict(self,inputs):
+    def forward(self,inputs):
         layer_input = inputs
+        layer_outputs  = [inputs]
 
-        for layer in self.layers:
-            layer_input = layer.predict(layer_input)
-        return layer_input
+        for l in self.layers:
+            layer_input = l.predict(layer_input)
+            layer_outputs.append(layer_input)
+        return layer_outputs
+
+    def predict(self,inputs):
+        return self.forward(inputs)[-1]
+
+    
         
 
 
-    def train(self,train_data,lr):
-        for inputs,expected in train_data:
-            hidden_neuron_inputs = []
-            for i in self.hidden_neurons:
-                hidden_neuron_inputs.append(i.predict(inputs))
-
-
-            output3 = self.neuron3.predict(hidden_neuron_inputs)
-            error = expected - output3
-
-            hidden_errors = []
-            for i in range(len(hidden_neuron_inputs)):
-                hidden_errors.append(error*self.neuron3.weights[i])
-
-            hidden_deltas = []
-            for i in range(len(hidden_errors)):
-                hidden_deltas.append(hidden_errors[i]*(hidden_neuron_inputs[i]*(1-hidden_neuron_inputs[i])))
-
-            if output3 != expected:
-                for i in range(len(self.neuron3.weights)):
-                    self.neuron3.weights[i] += lr*error*hidden_neuron_inputs[i]
-                self.neuron3.bias += lr*error
-
-                for i in range(len(self.hidden_neurons)):
-                    delta = hidden_deltas[i]
-                    for j in range(len(self.hidden_neurons[i].weights)):
-                        self.hidden_neurons[i].weights[j] += lr*delta*inputs[j]
-                    self.hidden_neurons[i].bias += lr * delta
+    
 
             
             
@@ -85,6 +66,7 @@ class network:
 network0 = network([
     layer(4,2),
     layer(6,4),
+    layer(1,6)
     
 ])
 
